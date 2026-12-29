@@ -29,7 +29,7 @@ p{margin:8px 0;max-width:60ch}.dim{color:var(--dim)}
 .film{position:relative;aspect-ratio:16/9;max-height:76dvh;margin:0 auto;border-radius:18px;overflow:hidden;background:#25272c}
 .film iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.soft iframe{filter:saturate(.7)}
 .film.run iframe{pointer-events:none}.film.run{cursor:pointer}.film:fullscreen,.film.full{max-height:none;border-radius:0;background:#000}.film.full{position:fixed;inset:0;z-index:9;aspect-ratio:auto}
-#small{display:none}.film:fullscreen #small,.film.full #small{display:block}.film>div[hidden]{display:none}
+#out{display:none;position:absolute;left:max(12px,env(safe-area-inset-left,0px));top:max(44px,env(safe-area-inset-top,0px));min-height:44px;font-size:15px;padding:4px 18px}.film.full:not(.run) #out,.film:fullscreen:not(.run) #out{display:block}#small{display:none}.film:fullscreen #small,.film.full #small{display:block}.film>div[hidden]{display:none}
 .film>div{position:absolute;inset:0;background:var(--bg);display:grid;place-content:center;justify-items:center;gap:18px;text-align:center;padding:20px}
 .scene{display:block;width:100%;border-radius:24px;margin-bottom:26px}
 .pick{display:flex;flex-wrap:wrap;gap:12px}.pick label{cursor:pointer}.pick input{position:absolute;opacity:0}
@@ -97,7 +97,7 @@ function bye(){
 function watch(v){
   const src=`https://www.youtube-nocookie.com/embed/${v.id}?enablejsapi=1&rel=0&playsinline=1&iv_load_policy=3&controls=0&disablekb=1&fs=0&hl=${c.lang}&origin=${encodeURIComponent(location.origin)}`;
   // No allow-popups or allow-top-navigation: links inside the player can't take a child to YouTube.
-  show(`<div class="top"><button class="btn" id="back">${t().back}</button></div><div class="film ${c.soft?'soft':''}"><iframe id="yt" title="${esc(v.name)}" sandbox="allow-scripts allow-same-origin allow-presentation" allow="autoplay; encrypted-media; fullscreen" referrerpolicy="strict-origin-when-cross-origin" src="${src}"></iframe><div id="rest" hidden><h1>${esc(v.name)}</h1><button class="btn go" id="on">${t().go}</button><button class="btn" id="small">${t().small}</button></div></div><div class="top" style="margin-top:18px"><h1 style="font-size:26px">${esc(v.name)}</h1><span class="pick"><button class="btn" id="pause" hidden>${t().pause}</button><button class="btn" id="big">${t().big}</button></span></div>`);
+  show(`<div class="top"><button class="btn" id="back">${t().back}</button></div><div class="film ${c.soft?'soft':''}"><iframe id="yt" title="${esc(v.name)}" sandbox="allow-scripts allow-same-origin allow-presentation" allow="autoplay; encrypted-media; fullscreen" referrerpolicy="strict-origin-when-cross-origin" src="${src}"></iframe><button class="btn" id="out">${t().small}</button><div id="rest" hidden><h1>${esc(v.name)}</h1><button class="btn go" id="on">${t().go}</button><button class="btn" id="small">${t().small}</button></div></div><div class="top" style="margin-top:18px"><h1 style="font-size:26px">${esc(v.name)}</h1><span class="pick"><button class="btn" id="pause" hidden>${t().pause}</button><button class="btn" id="big">${t().big}</button></span></div>`);
   $('#back').onclick=home;let counted=false,p;
   const count=()=>{if(counted)return;counted=true;fresh();c.n++;if(!c.seen.includes(v.id))c.seen.push(v.id);save()};
   const over=m=>{if(player!==p)return;clearInterval(timer);shrink();const last=c.n>=c.max;app.querySelectorAll('#pause,#big').forEach(x=>x.hidden=true);film.onclick=null;film.classList.remove('run');
@@ -107,7 +107,7 @@ function watch(v){
   const fill=()=>{if(film.isConnected)film.classList.add('full')};
   const shrink=()=>{film.classList.remove('full');if(document.fullscreenElement)document.exitFullscreen()};
   $('#big').onclick=async()=>{try{await film.requestFullscreen()}catch{return fill()}try{await screen.orientation.lock('landscape')}catch{}};
-  $('#small').onclick=e=>{e.stopPropagation();shrink()};
+  $('#small').onclick=$('#out').onclick=e=>{e.stopPropagation();shrink()};
   turn=()=>{if(player&&p&&!$('#more')&&!document.fullscreenElement)side.matches?fill():film.classList.remove('full')};
   api.then(()=>{if(!here.isConnected)return;
     p=player=new YT.Player(here,{events:{onStateChange:e=>{if(player!==p)return;
