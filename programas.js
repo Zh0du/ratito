@@ -1,5 +1,6 @@
 // Only programmes listed here can ever appear. es/en = language; 2, 5, 8 = ages 2-4, 5-7, 8-10. s = seconds.
 // ads: true = may show YouTube ads, hidden unless an adult turns them on.
+// show: true = shown by default even though it may have ads.
 window.LIST = {
  "es2": [
   {
@@ -8,6 +9,15 @@ window.LIST = {
    "by": "Maguaré MaguaRED",
    "s": 113,
    "title": "CANTOS: \"Si no te dormís\" – Arrullo campesino santandereano"
+  },
+  {
+   "id": "NsRXkUs06mM",
+   "name": "Bluey: el hotel",
+   "by": "Bluey - Español Canal Oficial",
+   "s": 396,
+   "title": "Hotel Bluey I ¡Episodio completo! | Bluey Español Canal Oficial",
+   "ads": true,
+   "show": true
   },
   {
    "id": "a4DsBNzipNo",
@@ -31,6 +41,15 @@ window.LIST = {
    "title": "¡Cantemos! Mi cuerpo, mi mente con Elmo y los amigos | Bienestar Emocional"
   },
   {
+   "id": "CpcWbwwLHkg",
+   "name": "Bluey: la piscina",
+   "by": "Bluey - Español Canal Oficial",
+   "s": 438,
+   "title": "La Piscina I ¡Episodio completo! | Bluey Español Canal Oficial",
+   "ads": true,
+   "show": true
+  },
+  {
    "id": "fop8RFS7_no",
    "name": "Elmo y sus emociones",
    "by": "Sesame Workshop",
@@ -52,6 +71,15 @@ window.LIST = {
    "title": "Tindero - Karaoke"
   },
   {
+   "id": "7SOCdXtey88",
+   "name": "Bluey: hora de dormir (cuento)",
+   "by": "Bluey - Español Canal Oficial",
+   "s": 365,
+   "title": "Hora De Dormir 😴 Leído Por Itatí Cantoral | Las historias de Bluey | Bluey Español Canal Oficial",
+   "ads": true,
+   "show": true
+  },
+  {
    "id": "1Di7AnLYoWE",
    "name": "El gran circo de los niños",
    "by": "Mi Señal",
@@ -71,6 +99,15 @@ window.LIST = {
    "by": "CNTV Infantil",
    "s": 173,
    "title": "Eloísa, la primera - Las perriaventuras de Mica"
+  },
+  {
+   "id": "UJZu2onbKA8",
+   "name": "Bluey: la playa (cuento)",
+   "by": "Bluey - Español Canal Oficial",
+   "s": 384,
+   "title": "La Playa ☀️🏖️ Leído Por Gina Torres | Las historias de Bluey | Bluey Español Canal Oficial",
+   "ads": true,
+   "show": true
   },
   {
    "id": "CEgiO2XnR7E",
@@ -162,6 +199,15 @@ window.LIST = {
    "title": "Guillermina y Candelario - Una sorpresa para la abuela (Capítulo completo)"
   },
   {
+   "id": "ud-XAjK-D_4",
+   "name": "Bluey: la pijamada",
+   "by": "Bluey - Español Canal Oficial",
+   "s": 399,
+   "title": "La pijamada I ¡Episodio completo! | Bluey Español Canal Oficial",
+   "ads": true,
+   "show": true
+  },
+  {
    "id": "dyNJjZNBn_U",
    "name": "Mi nueva habitación",
    "by": "Mi Señal",
@@ -181,6 +227,15 @@ window.LIST = {
    "by": "Mi Señal",
    "s": 721,
    "title": "Guillermina y Candelario - La melodía del bosque / Violín (Capítulo completo)"
+  },
+  {
+   "id": "98rOXju8Jao",
+   "name": "Bluey: espárragos mágicos",
+   "by": "Bluey - Español Canal Oficial",
+   "s": 439,
+   "title": "Espárragos Mágicos | Episodio Completo | Bluey Español Canal Oficial",
+   "ads": true,
+   "show": true
   },
   {
    "id": "Qj4DIf5Nj58",
@@ -204,6 +259,15 @@ window.LIST = {
    "title": "Guillermina y Candelario - Volando con la imaginación (Capítulo completo)"
   },
   {
+   "id": "JUTj9j1qklM",
+   "name": "Bluey: carrera de bebés",
+   "by": "Bluey - Español Canal Oficial",
+   "s": 450,
+   "title": "Carrera de Bebés | Episodio Completo | Bluey Canal Oficial Español",
+   "ads": true,
+   "show": true
+  },
+  {
    "id": "WqIjQd6XcfE",
    "name": "Mis nuevos amigos",
    "by": "Mi Señal",
@@ -223,6 +287,15 @@ window.LIST = {
    "by": "European Space Agency, ESA",
    "s": 232,
    "title": "Paxi - El día, la noche y las estaciones"
+  },
+  {
+   "id": "beLpH38FN3M",
+   "name": "Bluey: campamento (cuento)",
+   "by": "Bluey - Español Canal Oficial",
+   "s": 317,
+   "title": "Campamento ⛺️💙 Leído Por Jaime Camil | Las historias de Bluey | Bluey Español Canal Oficial",
+   "ads": true,
+   "show": true
   },
   {
    "id": "9SnJBevWeNM",
@@ -502,6 +575,15 @@ window.LIST = {
    "title": "Teaching Belly Breathing"
   },
   {
+   "id": "4GRAIhcN95Y",
+   "name": "Bluey: Hotel",
+   "by": "Bluey Full Episodes",
+   "s": 417,
+   "title": "Hotel 🏨 😊 | Watch Bluey Together! 💙 | Bluey Full Episodes",
+   "ads": true,
+   "show": true
+  },
+  {
    "id": "JwmnHOzytIU",
    "name": "Elmo's new feelings",
    "by": "Sesame Workshop",
@@ -521,6 +603,15 @@ window.LIST = {
    "by": "Mister Rogers’ Neighborhood",
    "s": 97,
    "title": "\"It's You I Like\" | Song | Mister Rogers’ Neighborhood"
+  },
+  {
+   "id": "HBhAIitXzwc",
+   "name": "Bluey: The Beach",
+   "by": "Bluey Full Episodes",
+   "s": 420,
+   "title": "The Beach 🐚 🌊 | Classic Bluey Full Episode 💙 | Bluey Full Episodes",
+   "ads": true,
+   "show": true
   },
   {
    "id": "S_qQbJ0-6uo",
@@ -544,6 +635,15 @@ window.LIST = {
    "title": "San Diego Zoo Kids - Babies!"
   },
   {
+   "id": "StBQEsny-fA",
+   "name": "Bluey: Bingo",
+   "by": "Bluey Full Episodes",
+   "s": 420,
+   "title": "Bingo 🩺 🧡 | Season 2 Full Episode ☺️ | Bluey Full Episodes",
+   "ads": true,
+   "show": true
+  },
+  {
    "id": "4kFihvUSsDs",
    "name": "Sea otters",
    "by": "Monterey Bay Aquarium Kids",
@@ -563,6 +663,15 @@ window.LIST = {
    "by": "Khan Academy Kids",
    "s": 197,
    "title": "Starting School | Kids Book Read Aloud | Story Time with Khan Academy Kids | Back-To-School Books"
+  },
+  {
+   "id": "X5aNyp3_O_A",
+   "name": "Bluey: Seesaw",
+   "by": "Bluey Full Episodes",
+   "s": 420,
+   "title": "Watch Bluey Full Episodes - Seesaw 🩷 | Bluey Full Episodes",
+   "ads": true,
+   "show": true
   },
   {
    "id": "EIh4VpXQ8HU",
@@ -669,6 +778,15 @@ window.LIST = {
    "title": "How People Make Apple Juice | Mister Rogers' Neighborhood"
   },
   {
+   "id": "nAJfHMx1Czg",
+   "name": "Bluey: Pizza Girls",
+   "by": "Bluey Full Episodes",
+   "s": 420,
+   "title": "Pizza Girls 🍕 | FULL EPISODE from Season 3 💙 | Bluey Full Episodes",
+   "ads": true,
+   "show": true
+  },
+  {
    "id": "5pvGFf_VY38",
    "name": "How people make candles",
    "by": "Mister Rogers’ Neighborhood",
@@ -690,6 +808,15 @@ window.LIST = {
    "title": "How People Make Blankets | Mister Rogers' Neighborhood"
   },
   {
+   "id": "EMHgd01euPc",
+   "name": "Bluey: Pass the Parcel",
+   "by": "Bluey Full Episodes",
+   "s": 480,
+   "title": "Pass the Parcel 🥳 | Watch Season 3 of Bluey 🎁 | Bluey Full Episodes",
+   "ads": true,
+   "show": true
+  },
+  {
    "id": "HuEUTaacy_o",
    "name": "Story: Just Snow Already!",
    "by": "StorylineOnline",
@@ -709,6 +836,15 @@ window.LIST = {
    "by": "StorylineOnline",
    "s": 471,
    "title": "'Too Much Glue' read by Nicole Byer"
+  },
+  {
+   "id": "ycDLCh9JsTA",
+   "name": "Draw Bluey",
+   "by": "Bluey - Official Channel",
+   "s": 115,
+   "title": "How to Draw Bluey ✏️ 💙 | Bluey",
+   "ads": true,
+   "show": true
   },
   {
    "id": "T18NCobS43c",

@@ -47,11 +47,11 @@ p{margin:8px 0;max-width:60ch}.dim{color:var(--dim)}
 <script>
 {
 const T={
-es:{who:'¿Cuántos años tienes?',change:'Cambiar edad',ads:'Programas que pueden traer anuncios',adsNo:'Ocultar',adsYes:'Mostrar',today:'¿Qué quieres ver hoy?',grown:'Para adultos',back:'Volver',end:'Se acabó',pause:'Pausa',go:'Seguir',big:'Pantalla completa',small:'Pantalla pequeña',another:'Elegir otro',bye:'Por hoy ya está',byeSub:'Mañana habrá más. Ahora puedes:',sorry:'Este programa no se puede ver aquí. Elige otro.',
+es:{who:'¿Cuántos años tienes?',change:'Cambiar edad',mayAd:'puede traer anuncios',ads:'Más programas que pueden traer anuncios',adsNo:'Ocultar',adsYes:'Mostrar',today:'¿Qué quieres ver hoy?',grown:'Para adultos',back:'Volver',end:'Se acabó',pause:'Pausa',go:'Seguir',big:'Pantalla completa',small:'Pantalla pequeña',another:'Elegir otro',bye:'Por hoy ya está',byeSub:'Mañana habrá más. Ahora puedes:',sorry:'Este programa no se puede ver aquí. Elige otro.',
  setup:'Un ratito de buena tele',setupSub:'Seis programas tranquilos al día, elegidos de una lista cerrada. Sin recomendaciones y sin reproducción automática.',age:'Edad',ages:{2:'2 a 4 años',5:'5 a 7 años',8:'8 a 10 años'},lang:'Idioma',limit:'Programas al día',start:'Empezar',save:'Guardar',
  gate:'Pregunta para un adulto',check:'Entrar',soft:'Colores suaves en el video',softOn:'Suaves',softOff:'Originales',list:'Programas para esta edad',listSub:'Mira cada uno antes y desmarca los que no quieras.',see:'Ver',reset:'Empezar el día de nuevo',few:'Deja al menos un programa marcado.',left:n=>n===1?'Queda 1 programa':`Quedan ${n} programas`,
  act:{2:['Buscar tres cosas redondas en casa','Construir una torre muy alta','Bailar una canción despacito','Mirar las nubes por la ventana','Darle de comer a un muñeco'],5:['Dibujar lo que más te gustó','Hacer una cueva con cobijas','Contar una historia a alguien','Buscar cinco hojas distintas','Ayudar a preparar la comida'],8:['Escribir una carta a un amigo','Dibujar un mapa de tu casa','Leer un capítulo de un libro','Inventar un juego con papel y lápiz','Cuidar una planta']}},
-en:{who:'How old are you?',change:'Change age',ads:'Programmes that may show ads',adsNo:'Hide',adsYes:'Show',today:'What would you like to watch?',grown:'For grown-ups',back:'Back',end:'The end',pause:'Pause',go:'Continue',big:'Full screen',small:'Small screen',another:'Choose another',bye:'That is all for today',byeSub:'There will be more tomorrow. Now you can:',sorry:'This programme can’t be shown here. Choose another one.',
+en:{who:'How old are you?',change:'Change age',mayAd:'may show ads',ads:'More programmes that may show ads',adsNo:'Hide',adsYes:'Show',today:'What would you like to watch?',grown:'For grown-ups',back:'Back',end:'The end',pause:'Pause',go:'Continue',big:'Full screen',small:'Small screen',another:'Choose another',bye:'That is all for today',byeSub:'There will be more tomorrow. Now you can:',sorry:'This programme can’t be shown here. Choose another one.',
  setup:'A little good television',setupSub:'Six calm programmes a day, chosen from a closed list. No recommendations and no autoplay.',age:'Age',ages:{2:'2 to 4 years',5:'5 to 7 years',8:'8 to 10 years'},lang:'Language',limit:'Programmes a day',start:'Start',save:'Save',
  gate:'A question for a grown-up',check:'Enter',soft:'Video colours',softOn:'Soft',softOff:'Original',list:'Programmes for this age',listSub:'Watch each one first and untick any you don’t want.',see:'Watch',reset:'Start today again',few:'Leave at least one programme ticked.',left:n=>n===1?'1 programme left':`${n} programmes left`,
  act:{2:['Find three round things at home','Build a very tall tower','Dance slowly to a song','Watch the clouds','Feed a teddy'],5:['Draw your favourite part','Make a den with blankets','Tell someone a story','Find five different leaves','Help make a meal'],8:['Write a letter to a friend','Draw a map of your home','Read a chapter of a book','Invent a paper and pencil game','Look after a plant']}}};
@@ -64,7 +64,7 @@ const num=()=>{const d=new Date();return Math.round(Date.UTC(d.getFullYear(),d.g
 const fresh=()=>{if(c.day!==today()){c.day=today();c.n=0;c.seen=[];save()}};
 const esc=s=>String(s).replace(/[&<>"']/g,x=>'&#'+x.charCodeAt(0)+';');
 const t=()=>T[c.lang];
-const list=()=>LIST[c.lang+c.age].filter(v=>c.ads||!v.ads),ok=()=>list().filter(v=>!c.hide.includes(v.id));
+const list=()=>LIST[c.lang+c.age].filter(v=>c.ads||!v.ads||v.show),ok=()=>list().filter(v=>!c.hide.includes(v.id));
 const six=()=>{const l=ok(),o=num()*6%l.length;return [...l.slice(o),...l.slice(0,o)].slice(0,6)};
 const dots=()=>`<div class="dots" role="img" aria-label="${t().left(Math.max(0,c.max-c.n))}">${Array.from({length:c.max},(_,i)=>`<i class="${i<c.max-c.n?'':'off'}"></i>`).join('')}</div>`;
 const scene=`<svg class="scene" viewBox="0 0 1000 300" aria-hidden="true"><rect width="1000" height="300" fill="var(--card)"/><circle cx="735" cy="120" r="54" fill="var(--sun)"/><path d="M0 210Q220 90 470 200T1000 150V300H0Z" fill="var(--h1)"/><path d="M0 262Q300 170 600 250T1000 225V300H0Z" fill="var(--h2)"/><path d="M196 236v-46" stroke="var(--blue)" stroke-width="7"/><ellipse cx="196" cy="164" rx="33" ry="42" fill="var(--blue)"/><path d="M258 236v-26" stroke="var(--blue)" stroke-width="6"/><ellipse cx="258" cy="194" rx="20" ry="26" fill="var(--blue)"/></svg>`;
@@ -86,7 +86,8 @@ function setup(){
 }
 function who(){
   fresh();if(c.n>=c.max)return bye();
-  show(`${scene}<h1>${t().who}</h1><br><div class="pick">${Object.entries(t().ages).map(([k,l])=>`<button class="btn big" data-age="${k}">${l}</button>`).join('')}</div><div class="foot"><button id="gate">${t().grown}</button></div>`);
+  show(`${scene}<h1>${t().who}</h1><br><div class="pick">${Object.entries(t().ages).map(([k,l])=>`<button class="btn big" data-age="${k}">${l}</button>`).join('')}</div><br>${radio('lang',[['es','Español'],['en','English']],c.lang)}<div class="foot"><button id="gate">${t().grown}</button></div>`);
+  app.querySelectorAll('input[name=lang]').forEach(x=>x.onchange=()=>{c.lang=val('lang');save();who();$('input[name=lang]:checked').focus()});
   app.querySelectorAll('[data-age]').forEach(b=>b.onclick=()=>{c.age=+b.dataset.age;save();home()});$('#gate').onclick=gate;
 }
 function home(){
@@ -132,7 +133,7 @@ function gate(){
 function adults(){
   show(`<h1>${t().grown}</h1>${basics()}<h2>${t().soft}</h2>${radio('soft',[['1',t().softOn],['0',t().softOff]],c.soft?'1':'0')}
   <h2>${t().ads}</h2>${radio('ads',[['0',t().adsNo],['1',t().adsYes]],c.ads?'1':'0')}
-  <h2>${t().list}</h2><p class="dim">${t().listSub}</p><ul class="all">${list().map(v=>`<li><input type="checkbox" id="v${v.id}" value="${v.id}" ${c.hide.includes(v.id)?'':'checked'}><label for="v${v.id}">${esc(v.name)}<small>${esc(v.by)} · ${Math.max(1,Math.round(v.s/60))} min</small></label><a href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener">${t().see}</a></li>`).join('')}</ul>
+  <h2>${t().list}</h2><p class="dim">${t().listSub}</p><ul class="all">${list().map(v=>`<li><input type="checkbox" id="v${v.id}" value="${v.id}" ${c.hide.includes(v.id)?'':'checked'}><label for="v${v.id}">${esc(v.name)}<small>${esc(v.by)} · ${Math.max(1,Math.round(v.s/60))} min${v.ads?' · '+t().mayAd:''}</small></label><a href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener">${t().see}</a></li>`).join('')}</ul>
   <p id="msg" role="status"></p><div class="pick"><button class="btn go" id="ok">${t().save}</button><button class="btn" id="reset">${t().reset}</button></div>`);
   app.querySelectorAll('.all input').forEach(x=>x.onchange=()=>{c.hide=x.checked?c.hide.filter(i=>i!==x.value):[...c.hide,x.value];if(!ok().length){c.hide=c.hide.filter(i=>i!==x.value);x.checked=true;$('#msg').textContent=t().few}save()});
   app.querySelectorAll('input[name=age],input[name=lang],input[name=ads]').forEach(x=>x.onchange=()=>{const n=x.name;read();c.ads=val('ads')==='1';save();adults();$(`input[name=${n}]:checked`).focus({preventScroll:true})});
