@@ -2,7 +2,8 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width">
+<meta name="viewport" content="width=device-width, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Ratito"><link rel="apple-touch-icon" href="icon.png">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Ratito</title>
 <meta name="description" content="Un ratito de buena tele: seis programas tranquilos al día para niños de 2 a 10 años, sin recomendaciones. Calm programmes for kids, in Spanish and English.">
@@ -27,8 +28,9 @@ p{margin:8px 0;max-width:60ch}.dim{color:var(--dim)}
 .foot{margin-top:28px;text-align:right}.foot button{border:0;background:none;color:var(--dim);font-size:15px;min-height:44px;text-decoration:underline}
 .film{position:relative;aspect-ratio:16/9;max-height:76dvh;margin:0 auto;border-radius:18px;overflow:hidden;background:#25272c}
 .film iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.soft iframe{filter:saturate(.7)}
-.film.run iframe{pointer-events:none}.film.run{cursor:pointer}.film:fullscreen{max-height:none;border-radius:0}.film div[hidden]{display:none}
-.film div{position:absolute;inset:0;background:var(--bg);display:grid;place-content:center;justify-items:center;gap:18px;text-align:center;padding:20px}
+.film.run iframe{pointer-events:none}.film.run{cursor:pointer}.film:fullscreen,.film.full{max-height:none;border-radius:0;background:#000}.film.full{position:fixed;inset:0;z-index:9;aspect-ratio:auto}
+#small{display:none}.film:fullscreen #small,.film.full #small{display:block}.film>div[hidden]{display:none}
+.film>div{position:absolute;inset:0;background:var(--bg);display:grid;place-content:center;justify-items:center;gap:18px;text-align:center;padding:20px}
 .scene{display:block;width:100%;border-radius:24px;margin-bottom:26px}
 .pick{display:flex;flex-wrap:wrap;gap:12px}.pick label{cursor:pointer}.pick input{position:absolute;opacity:0}
 .pick span{display:block;padding:14px 24px;border-radius:18px;background:var(--card);font-weight:600;border:3px solid transparent}
@@ -36,6 +38,7 @@ p{margin:8px 0;max-width:60ch}.dim{color:var(--dim)}
 .all{list-style:none;padding:0}.all li{display:grid;grid-template-columns:28px 1fr auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--h1)}
 .all input{width:24px;height:24px;accent-color:var(--blue)}.all small{display:block;color:var(--dim);font-size:15px}.all a{color:var(--blue);padding:10px 0}
 #ans{width:120px;height:52px;border-radius:14px;border:2px solid var(--h2);background:var(--card);padding:0 14px;margin-right:10px}
+@media(orientation:landscape) and (max-height:500px){main{max-width:660px;padding-block:10px}.top{margin-bottom:10px}.six{gap:10px}.six span{padding:6px 10px 8px;font-size:15px}.foot{margin-top:4px}h1{font-size:24px}}
 @media(max-width:700px){.six{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.six span{font-size:16px;padding:10px 12px}}
 </style>
 </head>
@@ -44,11 +47,11 @@ p{margin:8px 0;max-width:60ch}.dim{color:var(--dim)}
 <script>
 {
 const T={
-es:{today:'¿Qué quieres ver hoy?',grown:'Para adultos',back:'Volver',end:'Se acabó',pause:'Pausa',go:'Seguir',big:'Pantalla completa',another:'Elegir otro',bye:'Por hoy ya está',byeSub:'Mañana habrá más. Ahora puedes:',sorry:'Este programa no se puede ver aquí. Elige otro.',
+es:{today:'¿Qué quieres ver hoy?',grown:'Para adultos',back:'Volver',end:'Se acabó',pause:'Pausa',go:'Seguir',big:'Pantalla completa',small:'Pantalla pequeña',another:'Elegir otro',bye:'Por hoy ya está',byeSub:'Mañana habrá más. Ahora puedes:',sorry:'Este programa no se puede ver aquí. Elige otro.',
  setup:'Un ratito de buena tele',setupSub:'Seis programas tranquilos al día, elegidos de una lista cerrada. Sin recomendaciones y sin reproducción automática.',age:'Edad',ages:{2:'2 a 4 años',5:'5 a 7 años',8:'8 a 10 años'},lang:'Idioma',limit:'Programas al día',start:'Empezar',save:'Guardar',
  gate:'Pregunta para un adulto',check:'Entrar',soft:'Colores suaves en el video',softOn:'Suaves',softOff:'Originales',list:'Programas para esta edad',listSub:'Mira cada uno antes y desmarca los que no quieras.',see:'Ver',reset:'Empezar el día de nuevo',few:'Deja al menos un programa marcado.',left:n=>n===1?'Queda 1 programa':`Quedan ${n} programas`,
  act:{2:['Buscar tres cosas redondas en casa','Construir una torre muy alta','Bailar una canción despacito','Mirar las nubes por la ventana','Darle de comer a un muñeco'],5:['Dibujar lo que más te gustó','Hacer una cueva con cobijas','Contar una historia a alguien','Buscar cinco hojas distintas','Ayudar a preparar la comida'],8:['Escribir una carta a un amigo','Dibujar un mapa de tu casa','Leer un capítulo de un libro','Inventar un juego con papel y lápiz','Cuidar una planta']}},
-en:{today:'What would you like to watch?',grown:'For grown-ups',back:'Back',end:'The end',pause:'Pause',go:'Continue',big:'Full screen',another:'Choose another',bye:'That is all for today',byeSub:'There will be more tomorrow. Now you can:',sorry:'This programme can’t be shown here. Choose another one.',
+en:{today:'What would you like to watch?',grown:'For grown-ups',back:'Back',end:'The end',pause:'Pause',go:'Continue',big:'Full screen',small:'Small screen',another:'Choose another',bye:'That is all for today',byeSub:'There will be more tomorrow. Now you can:',sorry:'This programme can’t be shown here. Choose another one.',
  setup:'A little good television',setupSub:'Six calm programmes a day, chosen from a closed list. No recommendations and no autoplay.',age:'Age',ages:{2:'2 to 4 years',5:'5 to 7 years',8:'8 to 10 years'},lang:'Language',limit:'Programmes a day',start:'Start',save:'Save',
  gate:'A question for a grown-up',check:'Enter',soft:'Video colours',softOn:'Soft',softOff:'Original',list:'Programmes for this age',listSub:'Watch each one first and untick any you don’t want.',see:'Watch',reset:'Start today again',few:'Leave at least one programme ticked.',left:n=>n===1?'1 programme left':`${n} programmes left`,
  act:{2:['Find three round things at home','Build a very tall tower','Dance slowly to a song','Watch the clouds','Feed a teddy'],5:['Draw your favourite part','Make a den with blankets','Tell someone a story','Find five different leaves','Help make a meal'],8:['Write a letter to a friend','Draw a map of your home','Read a chapter of a book','Invent a paper and pencil game','Look after a plant']}}};
@@ -65,8 +68,9 @@ const list=()=>LIST[c.lang+c.age],ok=()=>list().filter(v=>!c.hide.includes(v.id)
 const six=()=>{const l=ok(),o=num()*6%l.length;return [...l.slice(o),...l.slice(0,o)].slice(0,6)};
 const dots=()=>`<div class="dots" role="img" aria-label="${t().left(Math.max(0,c.max-c.n))}">${Array.from({length:c.max},(_,i)=>`<i class="${i<c.max-c.n?'':'off'}"></i>`).join('')}</div>`;
 const scene=`<svg class="scene" viewBox="0 0 1000 300" aria-hidden="true"><rect width="1000" height="300" fill="var(--card)"/><circle cx="735" cy="120" r="54" fill="var(--sun)"/><path d="M0 210Q220 90 470 200T1000 150V300H0Z" fill="var(--h1)"/><path d="M0 262Q300 170 600 250T1000 225V300H0Z" fill="var(--h2)"/><path d="M196 236v-46" stroke="var(--blue)" stroke-width="7"/><ellipse cx="196" cy="164" rx="33" ry="42" fill="var(--blue)"/><path d="M258 236v-26" stroke="var(--blue)" stroke-width="6"/><ellipse cx="258" cy="194" rx="20" ry="26" fill="var(--blue)"/></svg>`;
-let player,timer;
-const stop=()=>{clearInterval(timer);player=null};
+let player,timer,turn;
+const side=matchMedia('(orientation:landscape) and (max-height:500px)');side.addEventListener('change',()=>turn?.());
+const stop=()=>{clearInterval(timer);player=turn=null};
 const show=h=>{stop();document.documentElement.lang=c.lang;app.innerHTML=h;scrollTo(0,0)};
 const radio=(n,o,v)=>`<div class="pick">${o.map(([k,l])=>`<label><input type="radio" name="${n}" value="${k}" ${String(k)===String(v)?'checked':''}><span>${l}</span></label>`).join('')}</div>`;
 const val=n=>$(`input[name=${n}]:checked`).value;
@@ -93,18 +97,23 @@ function bye(){
 function watch(v){
   const src=`https://www.youtube-nocookie.com/embed/${v.id}?enablejsapi=1&rel=0&playsinline=1&iv_load_policy=3&controls=0&disablekb=1&fs=0&hl=${c.lang}&origin=${encodeURIComponent(location.origin)}`;
   // No allow-popups or allow-top-navigation: links inside the player can't take a child to YouTube.
-  show(`<div class="top"><button class="btn" id="back">${t().back}</button></div><div class="film ${c.soft?'soft':''}"><iframe id="yt" title="${esc(v.name)}" sandbox="allow-scripts allow-same-origin allow-presentation" allow="autoplay; encrypted-media; fullscreen" referrerpolicy="strict-origin-when-cross-origin" src="${src}"></iframe><div id="rest" hidden><h1>${esc(v.name)}</h1><button class="btn go" id="on">${t().go}</button></div></div><div class="top" style="margin-top:18px"><h1 style="font-size:26px">${esc(v.name)}</h1><span class="pick"><button class="btn" id="pause" hidden>${t().pause}</button><button class="btn" id="big" hidden>${t().big}</button></span></div>`);
+  show(`<div class="top"><button class="btn" id="back">${t().back}</button></div><div class="film ${c.soft?'soft':''}"><iframe id="yt" title="${esc(v.name)}" sandbox="allow-scripts allow-same-origin allow-presentation" allow="autoplay; encrypted-media; fullscreen" referrerpolicy="strict-origin-when-cross-origin" src="${src}"></iframe><div id="rest" hidden><h1>${esc(v.name)}</h1><button class="btn go" id="on">${t().go}</button><button class="btn" id="small">${t().small}</button></div></div><div class="top" style="margin-top:18px"><h1 style="font-size:26px">${esc(v.name)}</h1><span class="pick"><button class="btn" id="pause" hidden>${t().pause}</button><button class="btn" id="big">${t().big}</button></span></div>`);
   $('#back').onclick=home;let counted=false,p;
   const count=()=>{if(counted)return;counted=true;fresh();c.n++;if(!c.seen.includes(v.id))c.seen.push(v.id);save()};
-  const over=m=>{if(player!==p)return;clearInterval(timer);if(document.fullscreenElement)document.exitFullscreen();const last=c.n>=c.max;app.querySelectorAll('#pause,#big').forEach(x=>x.hidden=true);film.onclick=null;film.classList.remove('run');
+  const over=m=>{if(player!==p)return;clearInterval(timer);shrink();const last=c.n>=c.max;app.querySelectorAll('#pause,#big').forEach(x=>x.hidden=true);film.onclick=null;film.classList.remove('run');
     $('.film').innerHTML=`<div><h1>${m}</h1>${last?'':dots()}<button class="btn go" id="more">${last?t().bye:t().another}</button></div>`;$('#more').onclick=home;$('#more').focus()};
   const here=$('#yt'),film=$('.film'),rest=$('#rest');let at=-1,still=0;
+  // iPhone Safari has no full screen for pages, so there the film fills the window instead.
+  const fill=()=>{if(film.isConnected)film.classList.add('full')};
+  const shrink=()=>{film.classList.remove('full');if(document.fullscreenElement)document.exitFullscreen()};
+  $('#big').onclick=async()=>{try{await film.requestFullscreen()}catch{return fill()}try{await screen.orientation.lock('landscape')}catch{}};
+  $('#small').onclick=e=>{e.stopPropagation();shrink()};
+  turn=()=>{if(player&&p&&!$('#more')&&!document.fullscreenElement)side.matches?fill():film.classList.remove('full')};
   api.then(()=>{if(!here.isConnected)return;
     p=player=new YT.Player(here,{events:{onStateChange:e=>{if(player!==p)return;
       if(e.data===0){count();return over(t().end)}
-      rest.hidden=e.data!==2;$('#pause').hidden=e.data!==1;if(e.data===2)film.classList.remove('run');
-      if(e.data===1)$('#big').hidden=!film.requestFullscreen},onError:()=>over(t().sorry)}});
-    $('#on').onclick=e=>{e.stopPropagation();p.playVideo()};$('#pause').onclick=()=>p.pauseVideo();$('#big').onclick=()=>film.requestFullscreen();
+      rest.hidden=e.data!==2;$('#pause').hidden=e.data!==1;if(e.data===2)film.classList.remove('run')},onError:()=>over(t().sorry)}});
+    turn();$('#on').onclick=e=>{e.stopPropagation();p.playVideo()};$('#pause').onclick=()=>p.pauseVideo();
     film.onclick=()=>{if(film.classList.contains('run'))p.pauseVideo()};
     // While the programme moves, taps only pause it. Before it starts or during an ad, YouTube's own play and skip buttons must work.
     timer=setInterval(()=>{const now=p.getCurrentTime?.()||0;if(now>v.s/2)count();still=now>at?0:still+1;at=now;film.classList.toggle('run',p.getPlayerState?.()===1&&now>0&&still<3)},700);
