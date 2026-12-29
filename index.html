@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Ratito</title>
+<meta name="description" content="Un ratito de buena tele: seis programas tranquilos al día para niños de 2 a 10 años, sin recomendaciones. Calm programmes for kids, in Spanish and English.">
+<meta property="og:title" content="Ratito"><meta property="og:description" content="Seis programas tranquilos al día para niños de 2 a 10 años, sin recomendaciones.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23c9cdd2'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%2356697d'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e8e6e3,#25272c);--card:light-dark(#f6f5f3,#31343a);--ink:light-dark(#3b3d44,#dcdcdc);--dim:light-dark(#62646c,#a9abb2);--blue:light-dark(#56697d,#a9bccd);--on:light-dark(#fff,#25272c);--h1:light-dark(#c9cdd2,#363b44);--h2:light-dark(#b5bcc4,#414853);--sun:light-dark(#dccbb4,#8d8578)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100dvh;background:var(--bg);color:var(--ink);font:18px/1.5 ui-rounded,"Nunito",system-ui,sans-serif}
+main{max-width:1060px;margin:auto;padding:20px max(16px,3vw) 40px}
+button,select,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:4px solid var(--blue);outline-offset:3px}
+h1{font-size:clamp(28px,4vw,40px);line-height:1.15;margin:0;font-weight:650;text-wrap:balance}h2{font-size:21px;margin:32px 0 8px}
+p{margin:8px 0;max-width:60ch}.dim{color:var(--dim)}
+.btn{min-height:52px;padding:8px 26px;border-radius:26px;border:0;background:var(--card);font-weight:600}.go{background:var(--blue);color:var(--on)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:22px}
+.dots{display:flex;gap:9px;flex:none}.dots i{width:18px;height:18px;border-radius:50%;background:var(--blue)}.dots i.off{background:none;border:2px solid var(--h2)}
+.six{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.six button{border:0;padding:0;background:var(--card);border-radius:18px;overflow:hidden;text-align:left;font-weight:600;line-height:1.3}
+.six img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--h1);filter:saturate(.65)}
+.six span{display:block;padding:12px 14px 14px}.six .seen{opacity:.5}
+.foot{margin-top:28px;text-align:right}.foot button{border:0;background:none;color:var(--dim);font-size:15px;min-height:44px;text-decoration:underline}
+.film{position:relative;aspect-ratio:16/9;max-height:76dvh;margin:0 auto;border-radius:18px;overflow:hidden;background:#25272c}
+.film iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.soft iframe{filter:saturate(.7)}
+.film.run iframe{pointer-events:none}.film.run{cursor:pointer}.film:fullscreen{max-height:none;border-radius:0}.film div[hidden]{display:none}
+.film div{position:absolute;inset:0;background:var(--bg);display:grid;place-content:center;justify-items:center;gap:18px;text-align:center;padding:20px}
+.scene{display:block;width:100%;border-radius:24px;margin-bottom:26px}
+.pick{display:flex;flex-wrap:wrap;gap:12px}.pick label{cursor:pointer}.pick input{position:absolute;opacity:0}
+.pick span{display:block;padding:14px 24px;border-radius:18px;background:var(--card);font-weight:600;border:3px solid transparent}
+.pick input:checked+span{border-color:var(--blue)}.pick input:focus-visible+span{outline:4px solid var(--blue);outline-offset:3px}
+.all{list-style:none;padding:0}.all li{display:grid;grid-template-columns:28px 1fr auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--h1)}
+.all input{width:24px;height:24px;accent-color:var(--blue)}.all small{display:block;color:var(--dim);font-size:15px}.all a{color:var(--blue);padding:10px 0}
+#ans{width:120px;height:52px;border-radius:14px;border:2px solid var(--h2);background:var(--card);padding:0 14px;margin-right:10px}
+@media(max-width:700px){.six{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.six span{font-size:16px;padding:10px 12px}}
+</style>
+</head>
+<body><main id="app"></main>
+<script src="programas.js"></script>
+<script>
+{
+const T={
+es:{today:'¿Qué quieres ver hoy?',grown:'Para adultos',back:'Volver',end:'Se acabó',pause:'Pausa',go:'Seguir',big:'Pantalla completa',another:'Elegir otro',bye:'Por hoy ya está',byeSub:'Mañana habrá más. Ahora puedes:',sorry:'Este programa no se puede ver aquí. Elige otro.',
+ setup:'Un ratito de buena tele',setupSub:'Seis programas tranquilos al día, elegidos de una lista cerrada. Sin recomendaciones y sin reproducción automática.',age:'Edad',ages:{2:'2 a 4 años',5:'5 a 7 años',8:'8 a 10 años'},lang:'Idioma',limit:'Programas al día',start:'Empezar',save:'Guardar',
+ gate:'Pregunta para un adulto',check:'Entrar',soft:'Colores suaves en el video',softOn:'Suaves',softOff:'Originales',list:'Programas para esta edad',listSub:'Mira cada uno antes y desmarca los que no quieras.',see:'Ver',reset:'Empezar el día de nuevo',few:'Deja al menos un programa marcado.',left:n=>n===1?'Queda 1 programa':`Quedan ${n} programas`,
+ act:{2:['Buscar tres cosas redondas en casa','Construir una torre muy alta','Bailar una canción despacito','Mirar las nubes por la ventana','Darle de comer a un muñeco'],5:['Dibujar lo que más te gustó','Hacer una cueva con cobijas','Contar una historia a alguien','Buscar cinco hojas distintas','Ayudar a preparar la comida'],8:['Escribir una carta a un amigo','Dibujar un mapa de tu casa','Leer un capítulo de un libro','Inventar un juego con papel y lápiz','Cuidar una planta']}},
+en:{today:'What would you like to watch?',grown:'For grown-ups',back:'Back',end:'The end',pause:'Pause',go:'Continue',big:'Full screen',another:'Choose another',bye:'That is all for today',byeSub:'There will be more tomorrow. Now you can:',sorry:'This programme can’t be shown here. Choose another one.',
+ setup:'A little good television',setupSub:'Six calm programmes a day, chosen from a closed list. No recommendations and no autoplay.',age:'Age',ages:{2:'2 to 4 years',5:'5 to 7 years',8:'8 to 10 years'},lang:'Language',limit:'Programmes a day',start:'Start',save:'Save',
+ gate:'A question for a grown-up',check:'Enter',soft:'Video colours',softOn:'Soft',softOff:'Original',list:'Programmes for this age',listSub:'Watch each one first and untick any you don’t want.',see:'Watch',reset:'Start today again',few:'Leave at least one programme ticked.',left:n=>n===1?'1 programme left':`${n} programmes left`,
+ act:{2:['Find three round things at home','Build a very tall tower','Dance slowly to a song','Watch the clouds','Feed a teddy'],5:['Draw your favourite part','Make a den with blankets','Tell someone a story','Find five different leaves','Help make a meal'],8:['Write a letter to a friend','Draw a map of your home','Read a chapter of a book','Invent a paper and pencil game','Look after a plant']}}};
+const app=document.getElementById('app'),$=s=>app.querySelector(s);
+let c={lang:(navigator.language||'es').startsWith('en')?'en':'es',age:5,max:3,soft:true,hide:[],ready:false,day:'',n:0,seen:[]};
+try{c={...c,...JSON.parse(localStorage.ratito||'{}')}}catch{}
+const save=()=>{localStorage.ratito=JSON.stringify(c)};
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`};
+const num=()=>{const d=new Date();return Math.round(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)};
+const fresh=()=>{if(c.day!==today()){c.day=today();c.n=0;c.seen=[];save()}};
+const esc=s=>String(s).replace(/[&<>"']/g,x=>'&#'+x.charCodeAt(0)+';');
+const t=()=>T[c.lang];
+const list=()=>LIST[c.lang+c.age],ok=()=>list().filter(v=>!c.hide.includes(v.id));
+const six=()=>{const l=ok(),o=num()*6%l.length;return [...l.slice(o),...l.slice(0,o)].slice(0,6)};
+const dots=()=>`<div class="dots" role="img" aria-label="${t().left(Math.max(0,c.max-c.n))}">${Array.from({length:c.max},(_,i)=>`<i class="${i<c.max-c.n?'':'off'}"></i>`).join('')}</div>`;
+const scene=`<svg class="scene" viewBox="0 0 1000 300" aria-hidden="true"><rect width="1000" height="300" fill="var(--card)"/><circle cx="735" cy="120" r="54" fill="var(--sun)"/><path d="M0 210Q220 90 470 200T1000 150V300H0Z" fill="var(--h1)"/><path d="M0 262Q300 170 600 250T1000 225V300H0Z" fill="var(--h2)"/><path d="M196 236v-46" stroke="var(--blue)" stroke-width="7"/><ellipse cx="196" cy="164" rx="33" ry="42" fill="var(--blue)"/><path d="M258 236v-26" stroke="var(--blue)" stroke-width="6"/><ellipse cx="258" cy="194" rx="20" ry="26" fill="var(--blue)"/></svg>`;
+let player,timer;
+const stop=()=>{clearInterval(timer);player=null};
+const show=h=>{stop();document.documentElement.lang=c.lang;app.innerHTML=h;scrollTo(0,0)};
+const radio=(n,o,v)=>`<div class="pick">${o.map(([k,l])=>`<label><input type="radio" name="${n}" value="${k}" ${String(k)===String(v)?'checked':''}><span>${l}</span></label>`).join('')}</div>`;
+const val=n=>$(`input[name=${n}]:checked`).value;
+const basics=()=>`<h2>${t().age}</h2>${radio('age',Object.entries(t().ages),c.age)}<h2>${t().lang}</h2>${radio('lang',[['es','Español'],['en','English']],c.lang)}<h2>${t().limit}</h2>${radio('max',[1,2,3,4,5].map(n=>[n,n]),c.max)}`;
+const read=()=>{c.age=+val('age');c.lang=val('lang');c.max=+val('max')};
+const api=new Promise(r=>{window.onYouTubeIframeAPIReady=r});
+{const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.head.append(s)}
+
+function setup(){
+  show(`${scene}<h1>${t().setup}</h1><p>${t().setupSub}</p>${basics()}<p><br><button class="btn go" id="go">${t().start}</button></p>`);
+  app.querySelectorAll('input[name=lang]').forEach(x=>x.onchange=()=>{read();setup();$('input[name=lang]:checked').focus()});
+  $('#go').onclick=()=>{read();c.ready=true;fresh();save();home()};
+}
+function home(){
+  fresh();if(c.n>=c.max)return bye();
+  const l=six();
+  show(`<div class="top"><h1>${t().today}</h1>${dots()}</div><div class="six">${l.map((v,i)=>`<button data-i="${i}" class="${c.seen.includes(v.id)?'seen':''}"><img alt="" src="https://i.ytimg.com/vi/${v.id}/mq2.jpg"><span>${esc(v.name)}</span></button>`).join('')}</div><div class="foot"><button id="gate">${t().grown}</button></div>`);
+  app.querySelectorAll('.six button').forEach(b=>b.onclick=()=>watch(l[b.dataset.i]));$('#gate').onclick=gate;
+}
+function bye(){
+  const a=t().act[c.age];
+  show(`${scene}<h1>${t().bye}</h1><p>${t().byeSub}</p><p style="font-size:26px;font-weight:600">${a[num()%a.length]}</p><div class="foot"><button id="gate">${t().grown}</button></div>`);$('#gate').onclick=gate;
+}
+function watch(v){
+  const src=`https://www.youtube-nocookie.com/embed/${v.id}?enablejsapi=1&rel=0&playsinline=1&iv_load_policy=3&controls=0&disablekb=1&fs=0&hl=${c.lang}&origin=${encodeURIComponent(location.origin)}`;
+  // No allow-popups or allow-top-navigation: links inside the player can't take a child to YouTube.
+  show(`<div class="top"><button class="btn" id="back">${t().back}</button></div><div class="film ${c.soft?'soft':''}"><iframe id="yt" title="${esc(v.name)}" sandbox="allow-scripts allow-same-origin allow-presentation" allow="autoplay; encrypted-media; fullscreen" referrerpolicy="strict-origin-when-cross-origin" src="${src}"></iframe><div id="rest" hidden><h1>${esc(v.name)}</h1><button class="btn go" id="on">${t().go}</button></div></div><div class="top" style="margin-top:18px"><h1 style="font-size:26px">${esc(v.name)}</h1><span class="pick"><button class="btn" id="pause" hidden>${t().pause}</button><button class="btn" id="big" hidden>${t().big}</button></span></div>`);
+  $('#back').onclick=home;let counted=false,p;
+  const count=()=>{if(counted)return;counted=true;fresh();c.n++;if(!c.seen.includes(v.id))c.seen.push(v.id);save()};
+  const over=m=>{if(player!==p)return;clearInterval(timer);if(document.fullscreenElement)document.exitFullscreen();const last=c.n>=c.max;app.querySelectorAll('#pause,#big').forEach(x=>x.hidden=true);film.onclick=null;film.classList.remove('run');
+    $('.film').innerHTML=`<div><h1>${m}</h1>${last?'':dots()}<button class="btn go" id="more">${last?t().bye:t().another}</button></div>`;$('#more').onclick=home;$('#more').focus()};
+  const here=$('#yt'),film=$('.film'),rest=$('#rest');let at=-1,still=0;
+  api.then(()=>{if(!here.isConnected)return;
+    p=player=new YT.Player(here,{events:{onStateChange:e=>{if(player!==p)return;
+      if(e.data===0){count();return over(t().end)}
+      rest.hidden=e.data!==2;$('#pause').hidden=e.data!==1;if(e.data===2)film.classList.remove('run');
+      if(e.data===1)$('#big').hidden=!film.requestFullscreen},onError:()=>over(t().sorry)}});
+    $('#on').onclick=e=>{e.stopPropagation();p.playVideo()};$('#pause').onclick=()=>p.pauseVideo();$('#big').onclick=()=>film.requestFullscreen();
+    film.onclick=()=>{if(film.classList.contains('run'))p.pauseVideo()};
+    // While the programme moves, taps only pause it. Before it starts or during an ad, YouTube's own play and skip buttons must work.
+    timer=setInterval(()=>{const now=p.getCurrentTime?.()||0;if(now>v.s/2)count();still=now>at?0:still+1;at=now;film.classList.toggle('run',now>0&&still<3&&rest.hidden)},700);
+  });
+}
+function gate(){
+  const a=12+Math.random()*7|0,b=6+Math.random()*3|0;
+  show(`<div class="top"><button class="btn" id="back">${t().back}</button></div><form><h1>${t().gate}</h1><p><label for="ans">${a} × ${b} = </label><input id="ans" inputmode="numeric" autocomplete="off"><button class="btn go">${t().check}</button></p></form>`);
+  $('#back').onclick=home;$('#ans').focus();$('form').onsubmit=e=>{e.preventDefault();+$('#ans').value===a*b?adults():gate()};
+}
+function adults(){
+  show(`<h1>${t().grown}</h1>${basics()}<h2>${t().soft}</h2>${radio('soft',[['1',t().softOn],['0',t().softOff]],c.soft?'1':'0')}
+  <h2>${t().list}</h2><p class="dim">${t().listSub}</p><ul class="all">${list().map(v=>`<li><input type="checkbox" id="v${v.id}" value="${v.id}" ${c.hide.includes(v.id)?'':'checked'}><label for="v${v.id}">${esc(v.name)}<small>${esc(v.by)} · ${Math.max(1,Math.round(v.s/60))} min</small></label><a href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener">${t().see}</a></li>`).join('')}</ul>
+  <p id="msg" role="status"></p><div class="pick"><button class="btn go" id="ok">${t().save}</button><button class="btn" id="reset">${t().reset}</button></div>`);
+  app.querySelectorAll('.all input').forEach(x=>x.onchange=()=>{c.hide=x.checked?c.hide.filter(i=>i!==x.value):[...c.hide,x.value];if(!ok().length){c.hide=c.hide.filter(i=>i!==x.value);x.checked=true;$('#msg').textContent=t().few}save()});
+  app.querySelectorAll('input[name=age],input[name=lang]').forEach(x=>x.onchange=()=>{const n=x.name;read();save();adults();$(`input[name=${n}]:checked`).focus({preventScroll:true})});
+  $('#ok').onclick=()=>{read();c.soft=val('soft')==='1';save();home()};
+  $('#reset').onclick=()=>{read();c.soft=val('soft')==='1';c.day='';fresh();home()};
+}
+if(location.protocol==='file:')app.innerHTML='<h1>Abre start.command (Mac), start.bat (Windows) o start.sh (Linux).</h1>';
+else c.ready?home():setup();
+}
+</script>
+</body>
+</html>
