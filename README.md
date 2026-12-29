@@ -13,7 +13,7 @@ Seis programas tranquilos al día para niños de 2 a 10 años, en español o ing
 **Ten en cuenta**
 
 - La lista se revisó con las señales de YouTube y algunas imágenes de cada video, no viendo cada programa completo. Míralos tú antes.
-- YouTube puede mostrar anuncios y esta página no puede quitarlos. Acompaña a los más pequeños.
+- YouTube puede mostrar anuncios, incluso de tiendas y productos para adultos, y esta página no puede quitarlos. Acompaña a los más pequeños.
 - El límite diario ayuda, pero no es un control parental: se guarda en el navegador y se puede borrar.
 - Algunos programas no están disponibles en todos los países.
 - Ratito no tiene cuentas ni estadísticas propias. Los ajustes se quedan en tu navegador. Los videos y las imágenes vienen de YouTube, que aplica su propia política de privacidad.
@@ -24,7 +24,7 @@ Seis programas tranquilos al día para niños de 2 a 10 años, en español o ing
 
 Six calm programmes a day for children aged 2 to 10, in Spanish or English, with no recommendations, search or autoplay. Open the link, choose the age, language and daily limit, then use **For grown-ups** to untick anything you don't want.
 
-The list was checked using YouTube's own flags and a few still frames, not by watching every programme, so please preview them. YouTube may show ads. The daily limit is a helper, not a parental control. Ratito has no accounts or analytics of its own; videos and images come from YouTube under its privacy policy. [Report a programme](https://github.com/Zh0du/ratito/issues) (reports are public, so leave out details about your child).
+The list was checked using YouTube's own flags and a few still frames, not by watching every programme, so please preview them. YouTube may show ads, including ordinary shopping ads, and this page can't remove them. The daily limit is a helper, not a parental control. Ratito has no accounts or analytics of its own; videos and images come from YouTube under its privacy policy. [Report a programme](https://github.com/Zh0du/ratito/issues) (reports are public, so leave out details about your child).
 
 ## Usarlo en tu computador / Run it locally
 

@@ -107,7 +107,7 @@ function watch(v){
     $('#on').onclick=e=>{e.stopPropagation();p.playVideo()};$('#pause').onclick=()=>p.pauseVideo();$('#big').onclick=()=>film.requestFullscreen();
     film.onclick=()=>{if(film.classList.contains('run'))p.pauseVideo()};
     // While the programme moves, taps only pause it. Before it starts or during an ad, YouTube's own play and skip buttons must work.
-    timer=setInterval(()=>{const now=p.getCurrentTime?.()||0;if(now>v.s/2)count();still=now>at?0:still+1;at=now;film.classList.toggle('run',now>0&&still<3&&rest.hidden)},700);
+    timer=setInterval(()=>{const now=p.getCurrentTime?.()||0;if(now>v.s/2)count();still=now>at?0:still+1;at=now;film.classList.toggle('run',p.getPlayerState?.()===1&&now>0&&still<3)},700);
   });
 }
 function gate(){
